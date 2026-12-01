@@ -1,0 +1,8 @@
+description: "Phantom-typed list positions that catch element-type mismatches at compile time, shared across list disciplines for Swift."
+topics:
+  - primitives
+  - list
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
