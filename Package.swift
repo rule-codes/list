@@ -111,9 +111,9 @@ let package = Package(
                 .product(
                     name: "Buffer Linked",
                     package: "buffer-linked", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Storage", package: "storage", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Memory", package: "memory", condition: .when(traits: ["BufferLinked"])),
+                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Storage", package: "storage"),
+                .product(name: "Memory", package: "memory"),
             ],
             path: "Sources/List Linked Primitive"
         ),
@@ -129,8 +129,8 @@ let package = Package(
                 .product(
                     name: "Buffer Linked",
                     package: "buffer-linked", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Sequence", package: "sequence", condition: .when(traits: ["BufferLinked"])),
+                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Sequence", package: "sequence"),
                 .product(name: "Property", package: "property"),
             ],
             path: "Sources/List Linked"
@@ -151,7 +151,7 @@ let package = Package(
             dependencies: [
                 .target(name: "List Linked"),
                 .target(name: "List Linked Test Support"),
-                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["BufferLinked"])),
+                .product(name: "Iterator", package: "iterator"),
             ],
             path: "Tests/List Linked Tests"
         ),
