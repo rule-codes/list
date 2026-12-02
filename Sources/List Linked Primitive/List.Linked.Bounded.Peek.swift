@@ -1,0 +1,6 @@
+#if BufferLinked
+    extension __ListLinked.Bounded where Element: ~Copyable, S: ~Copyable {
+
+        public enum Peek {}
+    }
+#endif
