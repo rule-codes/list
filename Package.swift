@@ -14,8 +14,6 @@ let package = Package(
     products: [
         .library(name: "List", targets: ["List"]),
 
-        .library(name: "List Foundation Integration", targets: ["List Foundation Integration"]),
-        .library(name: "List Test Support", targets: ["List Test Support"]),
         .library(
             name: "List Linked",
             targets: ["List Linked"]
@@ -24,13 +22,9 @@ let package = Package(
             name: "List Linked Primitive",
             targets: ["List Linked Primitive"]
         ),
-        .library(
-            name: "List Linked Test Support",
-            targets: ["List Linked Test Support"]
-        ),
     ],
     traits: [
-        .trait(name: "BufferLinked", description: "List Linked: linked lists, over Buffer Linked"),
+        .trait(name: "BufferLinked", description: "List Linked: linked lists, over Buffer Linked")
     ],
     dependencies: [
         .package(
@@ -77,26 +71,10 @@ let package = Package(
             path: "Sources/List"
         ),
 
-        .target(
-            name: "List Foundation Integration",
-            dependencies: [
-                .target(name: "List")
-            ],
-            path: "Sources/List Foundation Integration"
-        ),
-        .target(
-            name: "List Test Support",
-            dependencies: [
-                .target(name: "List"),
-                .product(name: "Index Test Support", package: "index"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "List Tests",
             dependencies: [
-                .target(name: "List"),
-                .target(name: "List Test Support"),
+                .target(name: "List")
             ],
             path: "Tests/List Tests"
         ),
@@ -107,10 +85,14 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(
                     name: "Buffer Linked Primitive",
-                    package: "buffer-linked", condition: .when(traits: ["BufferLinked"])),
+                    package: "buffer-linked",
+                    condition: .when(traits: ["BufferLinked"])
+                ),
                 .product(
                     name: "Buffer Linked",
-                    package: "buffer-linked", condition: .when(traits: ["BufferLinked"])),
+                    package: "buffer-linked",
+                    condition: .when(traits: ["BufferLinked"])
+                ),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Memory", package: "memory"),
@@ -125,32 +107,26 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(
                     name: "Buffer Linked Primitive",
-                    package: "buffer-linked", condition: .when(traits: ["BufferLinked"])),
+                    package: "buffer-linked",
+                    condition: .when(traits: ["BufferLinked"])
+                ),
                 .product(
                     name: "Buffer Linked",
-                    package: "buffer-linked", condition: .when(traits: ["BufferLinked"])),
+                    package: "buffer-linked",
+                    condition: .when(traits: ["BufferLinked"])
+                ),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Property", package: "property"),
             ],
             path: "Sources/List Linked"
         ),
-        .target(
-            name: "List Linked Test Support",
-            dependencies: [
-                .target(name: "List Linked"),
-                .product(
-                    name: "Buffer Test Support",
-                    package: "buffer", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Index Test Support", package: "index"),
-            ],
-            path: "Tests/List Linked Test Support"
-        ),
         .testTarget(
             name: "List Linked Tests",
             dependencies: [
                 .target(name: "List Linked"),
-                .target(name: "List Linked Test Support"),
+                .product(name: "Buffer Test Support", package: "buffer", condition: .when(traits: ["BufferLinked"])),
+                .product(name: "Index Test Support", package: "index"),
                 .product(name: "Iterator", package: "iterator"),
             ],
             path: "Tests/List Linked Tests"

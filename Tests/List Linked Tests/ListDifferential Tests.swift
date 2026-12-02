@@ -1,5 +1,6 @@
 #if BufferLinked
-    import List_Linked_Test_Support
+    import Buffer_Test_Support
+    import Index_Test_Support
     import Testing
 
     @testable import List_Linked
