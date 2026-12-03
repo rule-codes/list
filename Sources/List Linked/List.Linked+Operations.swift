@@ -1,5 +1,5 @@
 #if BufferLinked
-    public import Buffer_Linked_Primitive
+    public import Buffer_Linked
     public import Index
     public import List_Linked_Primitive
 
@@ -73,10 +73,7 @@
         @inlinable
         public mutating func prepend(_ element: Element)
         where
-            S == Ownership.Shared<
-                Node<Element, N>,
-                Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>
-            >
+            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>>.Shared
         {
             if _buffer.isFull { _buffer.ensureCapacity(_buffer.count + 1) }
             do throws(Buffer<S>.Linked<N>.Error) {
@@ -89,10 +86,7 @@
         @inlinable
         public mutating func append(_ element: Element)
         where
-            S == Ownership.Shared<
-                Node<Element, N>,
-                Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>
-            >
+            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>>.Shared
         {
             if _buffer.isFull { _buffer.ensureCapacity(_buffer.count + 1) }
             do throws(Buffer<S>.Linked<N>.Error) {
@@ -105,10 +99,7 @@
         @inlinable
         public mutating func reserve(_ minimumCapacity: Int)
         where
-            S == Ownership.Shared<
-                Node<Element, N>,
-                Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>
-            >
+            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>>.Shared
         {
             _buffer.ensureCapacity(minimumCapacity)
         }

@@ -1,5 +1,5 @@
 #if BufferLinked
-    public import Buffer_Linked_Primitive
+    public import Buffer_Linked
     public import List
 
     extension List where Element: ~Copyable {
@@ -27,20 +27,14 @@
         public typealias Doubly =
             __ListLinked<
                 Element,
-                Ownership.Shared<
-                    Node<Element, 2>,
-                    Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 2>>
-                >,
+                Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 2>>>.Shared,
                 2
             >
 
         public typealias Singly =
             __ListLinked<
                 Element,
-                Ownership.Shared<
-                    Node<Element, 1>,
-                    Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 1>>
-                >,
+                Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 1>>>.Shared,
                 1
             >
     }

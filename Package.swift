@@ -31,14 +31,7 @@ let package = Package(
             url: "https://github.com/rule-codes/index",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/buffer",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/buffer-linked",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linked"]),
         .package(
             url: "https://github.com/rule-codes/property",
             branch: "main"
@@ -85,12 +78,12 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(
                     name: "Buffer Linked Primitive",
-                    package: "buffer-linked",
+                    package: "buffer",
                     condition: .when(traits: ["BufferLinked"])
                 ),
                 .product(
                     name: "Buffer Linked",
-                    package: "buffer-linked",
+                    package: "buffer",
                     condition: .when(traits: ["BufferLinked"])
                 ),
                 .product(name: "Iterator", package: "iterator"),
@@ -107,12 +100,12 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(
                     name: "Buffer Linked Primitive",
-                    package: "buffer-linked",
+                    package: "buffer",
                     condition: .when(traits: ["BufferLinked"])
                 ),
                 .product(
                     name: "Buffer Linked",
-                    package: "buffer-linked",
+                    package: "buffer",
                     condition: .when(traits: ["BufferLinked"])
                 ),
                 .product(name: "Iterator", package: "iterator"),

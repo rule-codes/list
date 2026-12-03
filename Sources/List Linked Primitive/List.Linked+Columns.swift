@@ -1,5 +1,5 @@
 #if BufferLinked
-    public import Buffer_Linked_Primitive
+    public import Buffer_Linked
     public import Index
 
     extension __ListLinked where S: ~Copyable, Element: ~Copyable {
@@ -31,10 +31,7 @@
         @inlinable
         public init()
         where
-            S == Ownership.Shared<
-                Node<Element, N>,
-                Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>
-            >,
+            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>>.Shared,
             Element: Copyable
         {
             self.init(
@@ -47,10 +44,7 @@
         @inlinable
         public init(reservingCapacity capacity: Int)
         where
-            S == Ownership.Shared<
-                Node<Element, N>,
-                Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>
-            >,
+            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>>.Shared,
             Element: Copyable
         {
             precondition(capacity > 0, "capacity must be positive")
@@ -74,10 +68,7 @@
         @inlinable
         public init(capacity: Index::Index<Element>.Count) throws(__ListLinked.Bounded.Error)
         where
-            S == Ownership.Shared<
-                Node<Element, N>,
-                Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>
-            >,
+            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, N>>>.Shared,
             Element: Copyable
         {
             guard capacity > .zero else { throw .invalidCapacity }
