@@ -1,7 +1,64 @@
 #if BufferLinked
     public import Buffer_Linked
     public import Index
-    public import List_Linked_Primitive
+
+    extension __ListLinked.Bounded: Equatable
+    where
+        S: Copyable,
+        Element: Equatable,
+        S: Store.Generational.`Protocol`,
+        S.Element == Node<Element, N>
+    {
+
+        @inlinable
+        public static func == (lhs: Self, rhs: Self) -> Bool {
+            guard lhs._buffer.count == rhs._buffer.count else { return false }
+            var left: [Element] = []
+            lhs._buffer.forEach { (element: borrowing Element) in left.append(copy element) }
+            var right: [Element] = []
+            rhs._buffer.forEach { (element: borrowing Element) in right.append(copy element) }
+            return left == right
+        }
+    }
+
+    extension __ListLinked.Bounded: Hashable
+    where
+        S: Copyable,
+        Element: Hashable,
+        S: Store.Generational.`Protocol`,
+        S.Element == Node<Element, N>
+    {
+
+        @inlinable
+        public func hash(into hasher: inout Hasher) {
+            var elements: [Element] = []
+            _buffer.forEach { (element: borrowing Element) in elements.append(copy element) }
+            hasher.combine(elements)
+        }
+    }
+
+    extension __ListLinked.Bounded
+    where
+        Element: Copyable,
+        S: ~Copyable,
+        S: Store.Generational.`Protocol`,
+        S.Element == Node<Element, N>
+    {
+
+        // swift-linter:disable:next compound identifier
+        // REASON: The name Swift.Sequence requires; the Sequence conformance below takes this as its witness, and it is
+        // declared here, where S may be ~Copyable, so a noncopyable list can make an iterator too.
+        @inlinable
+        public func makeIterator() -> [Element].Iterator { _buffer.makeIterator() }
+    }
+
+    extension __ListLinked.Bounded: Swift::Sequence
+    where
+        S: Copyable,
+        Element: Copyable,
+        S: Store.Generational.`Protocol`,
+        S.Element == Node<Element, N>
+    {}
 
     extension __ListLinked.Bounded
     where
@@ -37,9 +94,7 @@
             do throws(Buffer<S>.Linked<N>.Error) {
                 try _buffer.insertFront(element)
             } catch {
-                fatalError(
-                    "List.Linked.Bounded.prepend: insertion failed despite capacity check: \(error)"
-                )
+                throw .overflow
             }
         }
 
@@ -49,9 +104,7 @@
             do throws(Buffer<S>.Linked<N>.Error) {
                 try _buffer.insertBack(element)
             } catch {
-                fatalError(
-                    "List.Linked.Bounded.append: insertion failed despite capacity check: \(error)"
-                )
+                throw .overflow
             }
         }
 

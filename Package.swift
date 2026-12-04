@@ -13,15 +13,7 @@ let package = Package(
     ],
     products: [
         .library(name: "List", targets: ["List"]),
-
-        .library(
-            name: "List Linked",
-            targets: ["List Linked"]
-        ),
-        .library(
-            name: "List Linked Primitive",
-            targets: ["List Linked Primitive"]
-        ),
+        .library(name: "List Linked", targets: ["List Linked"]),
     ],
     traits: [
         .trait(name: "BufferLinked", description: "List Linked: linked lists, over Buffer Linked")
@@ -48,14 +40,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor"]),
     ],
     targets: [
-        .testTarget(
-            name: "Absorbed swift-list-index Tests",
-            dependencies: [
-                .target(name: "List"),
-                .product(name: "Index", package: "index"),
-            ],
-            path: "Tests/Absorbed swift-list-index"
-        ),
         .target(
             name: "List",
             dependencies: [
@@ -67,32 +51,22 @@ let package = Package(
         .testTarget(
             name: "List Tests",
             dependencies: [
-                .target(name: "List")
+                .target(name: "List"),
+                .product(name: "Index", package: "index"),
             ],
             path: "Tests/List Tests"
         ),
         .target(
-            name: "List Linked Primitive",
-            dependencies: [
-                .target(name: "List"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Buffer Linked", package: "buffer"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Storage", package: "storage"),
-                .product(name: "Memory", package: "memory"),
-            ],
-            path: "Sources/List Linked Primitive"
-        ),
-        .target(
             name: "List Linked",
             dependencies: [
-                .target(name: "List Linked Primitive"),
                 .target(name: "List"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Buffer Linked", package: "buffer"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Property", package: "property"),
+                .product(name: "Storage", package: "storage"),
+                .product(name: "Memory", package: "memory"),
             ],
             path: "Sources/List Linked"
         ),
