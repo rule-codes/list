@@ -76,16 +76,7 @@ let package = Package(
             dependencies: [
                 .target(name: "List"),
                 .product(name: "Index", package: "index"),
-                .product(
-                    name: "Buffer Linked Primitive",
-                    package: "buffer",
-                    condition: .when(traits: ["BufferLinked"])
-                ),
-                .product(
-                    name: "Buffer Linked",
-                    package: "buffer",
-                    condition: .when(traits: ["BufferLinked"])
-                ),
+                .product(name: "Buffer Linked", package: "buffer"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Memory", package: "memory"),
@@ -98,16 +89,7 @@ let package = Package(
                 .target(name: "List Linked Primitive"),
                 .target(name: "List"),
                 .product(name: "Index", package: "index"),
-                .product(
-                    name: "Buffer Linked Primitive",
-                    package: "buffer",
-                    condition: .when(traits: ["BufferLinked"])
-                ),
-                .product(
-                    name: "Buffer Linked",
-                    package: "buffer",
-                    condition: .when(traits: ["BufferLinked"])
-                ),
+                .product(name: "Buffer Linked", package: "buffer"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Property", package: "property"),
@@ -118,7 +100,7 @@ let package = Package(
             name: "List Linked Tests",
             dependencies: [
                 .target(name: "List Linked"),
-                .product(name: "Buffer Test Support", package: "buffer", condition: .when(traits: ["BufferLinked"])),
+                .product(name: "Buffer Test Support", package: "buffer"),
                 .product(name: "Index Test Support", package: "index"),
                 .product(name: "Iterator", package: "iterator"),
             ],
