@@ -5,6 +5,11 @@ extension `List Tests` {
     @Suite
     struct `List index values keep the index conformances` {
         @Test
+        func `The list index is the element index type`() {
+            requireSameType(List<Int>.Index.self, Index<Int>.self)
+        }
+
+        @Test
         func `Noncopyable element tags preserve the index value conformances`() {
             requireSameType(List<NoncopyableElement>.Index.self, Index<NoncopyableElement>.self)
             requireIndexConformances(List<NoncopyableElement>.Index.self)
