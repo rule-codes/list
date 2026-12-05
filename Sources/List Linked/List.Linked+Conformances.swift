@@ -7,7 +7,7 @@
         S: Copyable,
         Element: Equatable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
@@ -26,7 +26,7 @@
         S: Copyable,
         Element: Hashable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
@@ -42,7 +42,7 @@
         S: Copyable,
         Element: Equatable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
@@ -61,7 +61,7 @@
         S: Copyable,
         Element: Hashable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
@@ -77,7 +77,7 @@
         Element: Copyable,
         S: ~Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
@@ -89,7 +89,7 @@
         Element: Copyable,
         S: ~Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
@@ -101,7 +101,7 @@
         S: Copyable,
         Element: Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {}
 
     extension __ListLinked.Bounded: Swift::Sequence
@@ -109,6 +109,6 @@
         S: Copyable,
         Element: Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {}
 #endif

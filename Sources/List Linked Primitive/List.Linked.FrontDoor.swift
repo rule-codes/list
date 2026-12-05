@@ -8,12 +8,12 @@
 
         public typealias Doubly =
             __ListLinked<
-                Element, Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 2>>, 2
+                Element, Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<2>>, 2
             >
 
         public typealias Singly =
             __ListLinked<
-                Element, Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 1>>, 1
+                Element, Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<1>>, 1
             >
     }
 
@@ -27,14 +27,14 @@
         public typealias Doubly =
             __ListLinked<
                 Element,
-                Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 2>>>.Shared,
+                Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<2>>>.Shared,
                 2
             >
 
         public typealias Singly =
             __ListLinked<
                 Element,
-                Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Node<Element, 1>>>.Shared,
+                Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<1>>>.Shared,
                 1
             >
     }

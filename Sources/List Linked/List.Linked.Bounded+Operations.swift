@@ -8,7 +8,7 @@
         Element: ~Copyable,
         S: ~Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
@@ -28,14 +28,14 @@
         Element: ~Copyable,
         S: ~Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
         public mutating func prepend(_ element: consuming Element) throws(__ListLinked.Bounded.Error) {
             guard !isFull else { throw .overflow }
             do throws(Buffer<S>.Linked<N>.Error) {
-                try _buffer.insertFront(element)
+                try _buffer.insert(element, at: .front)
             } catch {
                 fatalError(
                     "List.Linked.Bounded.prepend: insertion failed despite capacity check: \(error)"
@@ -47,7 +47,7 @@
         public mutating func append(_ element: consuming Element) throws(__ListLinked.Bounded.Error) {
             guard !isFull else { throw .overflow }
             do throws(Buffer<S>.Linked<N>.Error) {
-                try _buffer.insertBack(element)
+                try _buffer.insert(element, at: .back)
             } catch {
                 fatalError(
                     "List.Linked.Bounded.append: insertion failed despite capacity check: \(error)"
@@ -57,11 +57,11 @@
 
         @inlinable
         @discardableResult
-        public mutating func popFirst() -> Element? { _buffer.removeFront() }
+        public mutating func popFirst() -> Element? { _buffer.remove(from: .front) }
 
         @inlinable
         @discardableResult
-        public mutating func popLast() -> Element? { _buffer.removeBack() }
+        public mutating func popLast() -> Element? { _buffer.remove(from: .back) }
 
         @inlinable
         public mutating func clear() { _buffer.removeAll() }
@@ -72,14 +72,14 @@
         Element: ~Copyable,
         S: ~Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
-        public func peekFront<R>(_ body: (borrowing Element) -> R) -> R? { _buffer.peekFront(body) }
+        public func peekFront<R>(_ body: (borrowing Element) -> R) -> R? { _buffer.peek(at: .front, body) }
 
         @inlinable
-        public func peekBack<R>(_ body: (borrowing Element) -> R) -> R? { _buffer.peekBack(body) }
+        public func peekBack<R>(_ body: (borrowing Element) -> R) -> R? { _buffer.peek(at: .back, body) }
 
         @inlinable
         public func forEach(_ body: (borrowing Element) -> Void) { _buffer.forEach(body) }
@@ -87,7 +87,7 @@
         @inlinable
         public func forEachReversed(_ body: (borrowing Element) -> Void) {
             precondition(N >= 2, "forEachReversed requires N >= 2 (doubly-linked)")
-            _buffer.forEachReversed(body)
+            _buffer.forEach(from: .back, body)
         }
     }
 
@@ -96,7 +96,7 @@
         Element: Copyable,
         S: ~Copyable,
         S: Store.Generational.`Protocol`,
-        S.Element == Node<Element, N>
+        S.Element == Buffer<Element>.Node<N>
     {
 
         @inlinable
