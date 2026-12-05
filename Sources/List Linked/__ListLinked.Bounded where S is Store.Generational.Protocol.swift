@@ -117,7 +117,11 @@
         public mutating func popLast() -> Element? { _buffer.remove(from: .back) }
 
         @inlinable
-        public mutating func clear() { _buffer.removeAll() }
+        public mutating func removeAll() { _buffer.removeAll() }
+
+        @available(*, deprecated, renamed: "removeAll()")
+        @inlinable
+        public mutating func clear() { removeAll() }
     }
 
     extension __ListLinked.Bounded

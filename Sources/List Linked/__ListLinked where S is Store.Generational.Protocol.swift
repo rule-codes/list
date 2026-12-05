@@ -122,7 +122,7 @@
         @inlinable
         public mutating func reserve(minimum: Index::Index<Element>.Count)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            _buffer.reserve(minimum: .init(UInt(Int(bitPattern: minimum))))
+            _buffer.reserve(minimum: minimum)
         }
 
         @available(*, deprecated, message: "rewrite: reserve(minimum: .init(UInt($0)))")
@@ -179,7 +179,7 @@
         where
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared
         {
-            _buffer.reserve(minimum: .init(UInt(Int(bitPattern: minimum))))
+            _buffer.reserve(minimum: minimum)
         }
 
         @available(*, deprecated, message: "rewrite: reserve(minimum: .init(UInt($0)))")
@@ -209,7 +209,11 @@
         public mutating func popLast() -> Element? { _buffer.remove(from: .back) }
 
         @inlinable
-        public mutating func clear() { _buffer.removeAll() }
+        public mutating func removeAll() { _buffer.removeAll() }
+
+        @available(*, deprecated, renamed: "removeAll()")
+        @inlinable
+        public mutating func clear() { removeAll() }
     }
 
     extension __ListLinked
