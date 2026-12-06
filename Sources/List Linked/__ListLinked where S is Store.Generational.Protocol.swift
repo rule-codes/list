@@ -124,13 +124,6 @@
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
             _buffer.reserve(minimum: minimum)
         }
-
-        @available(*, deprecated, message: "rewrite: reserve(minimum: .init(UInt($0)))")
-        @inlinable
-        public mutating func reserve(_ minimumCapacity: Int)
-        where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            reserve(minimum: Index::Index<Element>.Count(UInt(minimumCapacity)))
-        }
     }
 
     extension __ListLinked
@@ -181,15 +174,6 @@
         {
             _buffer.reserve(minimum: minimum)
         }
-
-        @available(*, deprecated, message: "rewrite: reserve(minimum: .init(UInt($0)))")
-        @inlinable
-        public mutating func reserve(_ minimumCapacity: Int)
-        where
-            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared
-        {
-            reserve(minimum: Index::Index<Element>.Count(UInt(minimumCapacity)))
-        }
     }
 
     extension __ListLinked
@@ -210,10 +194,6 @@
 
         @inlinable
         public mutating func removeAll() { _buffer.removeAll() }
-
-        @available(*, deprecated, renamed: "removeAll()")
-        @inlinable
-        public mutating func clear() { removeAll() }
     }
 
     extension __ListLinked
@@ -264,15 +244,6 @@
                 guard let next = popFirst() else { break }
                 body(next)
             }
-        }
-
-        @available(*, deprecated, renamed: "drain(while:into:)")
-        @inlinable
-        public mutating func drain(
-            while predicate: (borrowing Element) -> Bool,
-            _ body: (consuming Element) -> Void
-        ) {
-            drain(while: predicate, into: body)
         }
     }
 #endif

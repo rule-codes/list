@@ -37,13 +37,6 @@
             precondition(capacity > .zero, "capacity must be positive")
             self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: capacity))
         }
-
-        @available(*, deprecated, message: "rewrite: init(reservingCapacity: .init(UInt($0)))")
-        @inlinable
-        public init(reservingCapacity capacity: Int)
-        where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            self.init(reservingCapacity: Index::Index<Element>.Count(UInt(capacity)))
-        }
     }
 
     extension __ListLinked where S: ~Copyable, Element: ~Copyable {
@@ -69,16 +62,6 @@
         {
             precondition(capacity > .zero, "capacity must be positive")
             self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: capacity))
-        }
-
-        @available(*, deprecated, message: "rewrite: init(reservingCapacity: .init(UInt($0)))")
-        @inlinable
-        public init(reservingCapacity capacity: Int)
-        where
-            S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared,
-            Element: Copyable
-        {
-            self.init(reservingCapacity: Index::Index<Element>.Count(UInt(capacity)))
         }
     }
 #endif

@@ -118,10 +118,6 @@
 
         @inlinable
         public mutating func removeAll() { _buffer.removeAll() }
-
-        @available(*, deprecated, renamed: "removeAll()")
-        @inlinable
-        public mutating func clear() { removeAll() }
     }
 
     extension __ListLinked.Bounded
