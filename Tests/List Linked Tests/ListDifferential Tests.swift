@@ -35,7 +35,7 @@
                 var list = List<Int>.Doubly()
                 var oracle: [Int] = []
 
-                (0..<600).forEach { step in
+                for step in 0..<600 {
                     let op = rng.next() % 6
                     let value = Int(rng.next() % 10)
                     switch op {

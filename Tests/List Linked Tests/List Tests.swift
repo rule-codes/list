@@ -41,7 +41,7 @@
             @Test
             func `grows past the initial capacity`() {
                 var list = List<Int>.Value.Singly()
-                (0..<100).forEach { value in list.append(value) }
+                for value in 0..<100 { list.append(value) }
                 #expect(list.count == 100)
                 #expect(Array(list) == Array(0..<100))
             }
