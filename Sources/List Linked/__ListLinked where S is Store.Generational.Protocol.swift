@@ -118,7 +118,6 @@
             }
         }
 
-        /// Makes room for at least `minimum` elements.
         @inlinable
         public mutating func reserve(minimum: Index::Index<Element>.Count)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
@@ -166,7 +165,6 @@
             }
         }
 
-        /// Makes room for at least `minimum` elements.
         @inlinable
         public mutating func reserve(minimum: Index::Index<Element>.Count)
         where
@@ -234,7 +232,6 @@
         @inlinable
         public var last: Element? { _buffer.last() }
 
-        /// Removes elements from the front while `predicate` holds, and hands each one to `body`.
         @inlinable
         public mutating func drain(
             while predicate: (borrowing Element) -> Bool,
