@@ -110,11 +110,7 @@
 
         @inlinable
         @discardableResult
-        public mutating func popFirst() -> Element? { _buffer.remove(from: .front) }
-
-        @inlinable
-        @discardableResult
-        public mutating func popLast() -> Element? { _buffer.remove(from: .back) }
+        public mutating func pop(from position: Buffer.Position) -> Element? { _buffer.remove(from: position) }
 
         @inlinable
         public mutating func removeAll() { _buffer.removeAll() }
@@ -129,18 +125,17 @@
     {
 
         @inlinable
-        public func peekFront<R>(_ body: (borrowing Element) -> R) -> R? { _buffer.peek(at: .front, body) }
-
-        @inlinable
-        public func peekBack<R>(_ body: (borrowing Element) -> R) -> R? { _buffer.peek(at: .back, body) }
+        public func peek<R>(at position: Buffer.Position, _ body: (borrowing Element) -> R) -> R? {
+            _buffer.peek(at: position, body)
+        }
 
         @inlinable
         public func forEach(_ body: (borrowing Element) -> Void) { _buffer.forEach(body) }
 
         @inlinable
-        public func forEachReversed(_ body: (borrowing Element) -> Void) {
-            precondition(N >= 2, "forEachReversed requires N >= 2 (doubly-linked)")
-            _buffer.forEach(from: .back, body)
+        public func forEach(from position: Buffer.Position, _ body: (borrowing Element) -> Void) {
+            precondition(position == .front || N >= 2, "forEach(from: .back) requires N >= 2 (doubly-linked)")
+            _buffer.forEach(from: position, body)
         }
     }
 

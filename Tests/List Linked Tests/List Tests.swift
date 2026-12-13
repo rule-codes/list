@@ -28,14 +28,14 @@
             }
 
             @Test
-            func `popFirst and popLast`() {
+            func `pop from the front and from the back`() {
                 var list = List<Int>.Value.Doubly()
                 for value in [10, 20, 30] { list.append(value) }
-                #expect(list.popFirst() == 10)
-                #expect(list.popLast() == 30)
+                #expect(list.pop(from: .front) == 10)
+                #expect(list.pop(from: .back) == 30)
                 #expect(Array(list) == [20])
-                #expect(list.popFirst() == 20)
-                #expect(list.popFirst() == Int?.none)
+                #expect(list.pop(from: .front) == 20)
+                #expect(list.pop(from: .front) == Int?.none)
             }
 
             @Test
@@ -68,7 +68,7 @@
                 #expect(a == b)
                 b.append(4)
                 #expect(a != b)
-                _ = b.popLast()
+                _ = b.pop(from: .back)
                 #expect(a == b)
             }
 
@@ -87,8 +87,8 @@
             func `peek does not remove`() {
                 var list = List<Int>.Value.Doubly()
                 for value in [1, 2, 3] { list.append(value) }
-                let front = list.peekFront { copy $0 }
-                let back = list.peekBack { copy $0 }
+                let front = list.peek(at: .front) { copy $0 }
+                let back = list.peek(at: .back) { copy $0 }
                 #expect(front == 1)
                 #expect(back == 3)
                 #expect(list.count == 3)
@@ -117,8 +117,8 @@
                 var seen: [Int] = []
                 list.forEach { (e: borrowing Int) in seen.append(copy e) }
                 #expect(seen == [0, 1])
-                #expect(list.popFirst() == 0)
-                #expect(list.popLast() == 1)
+                #expect(list.pop(from: .front) == 0)
+                #expect(list.pop(from: .back) == 1)
             }
 
             @Test
@@ -126,9 +126,9 @@
                 var list = List<Token>.Singly()
                 list.append(Token(7))
                 list.append(Token(8))
-                let frontID = list.peekFront { (t: borrowing Token) in t.id }
+                let frontID = list.peek(at: .front) { (t: borrowing Token) in t.id }
                 #expect(frontID == 7)
-                guard let taken = list.popFirst() else {
+                guard let taken = list.pop(from: .front) else {
                     Issue.record("expected element")
                     return
                 }
@@ -157,10 +157,10 @@
                 }
                 #expect(didOverflow)
                 #expect(list.count == 2)
-                #expect(list.popFirst() == 1)
+                #expect(list.pop(from: .front) == 1)
                 try list.append(9)
-                #expect(list.popFirst() == 2)
-                #expect(list.popFirst() == 9)
+                #expect(list.pop(from: .front) == 2)
+                #expect(list.pop(from: .front) == 9)
             }
         }
     }

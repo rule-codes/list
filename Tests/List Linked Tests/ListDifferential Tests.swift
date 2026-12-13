@@ -48,20 +48,20 @@
                         oracle.insert(value, at: 0)
 
                     case 3:
-                        let got = list.popFirst()
+                        let got = list.pop(from: .front)
                         let want = oracle.isEmpty ? nil : oracle.removeFirst()
-                        #expect(got == want, "step \(step): popFirst diverged")
+                        #expect(got == want, "step \(step): pop(from: .front) diverged")
 
                     case 4:
-                        let got = list.popLast()
+                        let got = list.pop(from: .back)
                         let want = oracle.isEmpty ? nil : oracle.removeLast()
-                        #expect(got == want, "step \(step): popLast diverged")
+                        #expect(got == want, "step \(step): pop(from: .back) diverged")
 
                     default:
-                        let front = list.peekFront { copy $0 }
-                        #expect(front == oracle.first, "step \(step): peekFront diverged")
-                        let back = list.peekBack { copy $0 }
-                        #expect(back == oracle.last, "step \(step): peekBack diverged")
+                        let front = list.peek(at: .front) { copy $0 }
+                        #expect(front == oracle.first, "step \(step): peek(at: .front) diverged")
+                        let back = list.peek(at: .back) { copy $0 }
+                        #expect(back == oracle.last, "step \(step): peek(at: .back) diverged")
                     }
 
                     let count = list.count
@@ -75,7 +75,7 @@
                 #expect(snapshot == oracle)
 
                 var reversedSnapshot: [Int] = []
-                list.forEachReversed { (element: borrowing Int) in reversedSnapshot.append(copy element) }
+                list.forEach(from: .back) { (element: borrowing Int) in reversedSnapshot.append(copy element) }
                 #expect(reversedSnapshot == Array(oracle.reversed()))
             }
         }

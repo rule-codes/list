@@ -17,11 +17,11 @@
             return list
         }
 
-        static func bounded() -> Bounded? {
-            guard var list = try? Bounded(capacity: Index<Int>.Count(UInt(8))) else { return nil }
-            try? list.append(1)
-            try? list.append(2)
-            try? list.append(3)
+        static func bounded() throws(Bounded.Error) -> Bounded {
+            var list = try Bounded(capacity: Index<Int>.Count(UInt(8)))
+            try list.append(1)
+            try list.append(2)
+            try list.append(3)
             return list
         }
 
@@ -45,27 +45,27 @@
             Self.record("__ListLinked.capacity", expected: 0) { Benchmark.consume(held.capacity) }
             Self.record("__ListLinked.first", expected: 2) { Benchmark.consume(held.first) }
             Self.record("__ListLinked.last", expected: 13) { Benchmark.consume(held.last) }
-            Self.record("__ListLinked.peekFront(_:)", expected: 2) { Benchmark.consume(held.peekFront { $0 }) }
-            Self.record("__ListLinked.peekBack(_:)", expected: 13) { Benchmark.consume(held.peekBack { $0 }) }
+            Self.record("__ListLinked.peek(at:_:)", expected: 2) { Benchmark.consume(held.peek(at: .front) { $0 }) }
+            Self.record("__ListLinked.peek(at:_:)", expected: 13) { Benchmark.consume(held.peek(at: .back) { $0 }) }
             Self.record("__ListLinked.forEach(_:)", expected: 56) { held.forEach { Benchmark.consume($0) } }
-            Self.record("__ListLinked.forEachReversed(_:)", expected: 56) {
-                held.forEachReversed { Benchmark.consume($0) }
+            Self.record("__ListLinked.forEach(from:_:)", expected: 56) {
+                held.forEach(from: .back) { Benchmark.consume($0) }
             }
             Self.record("__ListLinked.makeIterator()", expected: 61) { Benchmark.consume(held.makeIterator()) }
             Self.record("__ListLinked.append(_:)", expected: 91) {
                 list.append(4)
-                Benchmark.consume(list.popLast())
+                Benchmark.consume(list.pop(from: .back))
             }
             Self.record("__ListLinked.prepend(_:)", expected: 69) {
                 list.prepend(0)
-                Benchmark.consume(list.popFirst())
+                Benchmark.consume(list.pop(from: .front))
             }
-            Self.record("__ListLinked.popFirst()", expected: 36) {
-                Benchmark.consume(list.popFirst())
+            Self.record("__ListLinked.pop(from:)", expected: 36) {
+                Benchmark.consume(list.pop(from: .front))
                 list.prepend(1)
             }
-            Self.record("__ListLinked.popLast()", expected: 91) {
-                Benchmark.consume(list.popLast())
+            Self.record("__ListLinked.pop(from:)", expected: 91) {
+                Benchmark.consume(list.pop(from: .back))
                 list.append(3)
             }
             Self.record("__ListLinked.reserve(minimum:)", expected: 0) {
@@ -75,7 +75,7 @@
                 list.append(4)
                 list.drain(while: { $0 == 1 }, into: { Benchmark.consume($0) })
                 list.prepend(1)
-                Benchmark.consume(list.popLast())
+                Benchmark.consume(list.pop(from: .back))
             }
             Self.record("__ListLinked.removeAll()", expected: 65) {
                 list.removeAll()
@@ -84,12 +84,14 @@
         }
 
         @Test
-        func `List Linked bounded calls`() {
-            let held = Self.bounded()!
-            let other = Self.bounded()!
-            var list = Self.bounded()!
+        func `List Linked bounded calls`() throws {
+            let held = try Self.bounded()
+            let other = try Self.bounded()
+            var list = try Self.bounded()
             Self.record("__ListLinked.Bounded.init(capacity:)", expected: 13) {
-                Benchmark.consume(try? Bounded(capacity: Index<Int>.Count(UInt(4))))
+                do throws(Bounded.Error) {
+                    Benchmark.consume(try Bounded(capacity: Index<Int>.Count(UInt(4))))
+                } catch {}
             }
             Self.record("__ListLinked.Bounded.==(_:_:)", expected: 122) { Benchmark.consume(held == other) }
             Self.record("__ListLinked.Bounded.hash(into:)", expected: 61) {
@@ -102,36 +104,36 @@
             Self.record("__ListLinked.Bounded.isFull", expected: 0) { Benchmark.consume(held.isFull) }
             Self.record("__ListLinked.Bounded.first", expected: 2) { Benchmark.consume(held.first) }
             Self.record("__ListLinked.Bounded.last", expected: 13) { Benchmark.consume(held.last) }
-            Self.record("__ListLinked.Bounded.peekFront(_:)", expected: 2) {
-                Benchmark.consume(held.peekFront { $0 })
+            Self.record("__ListLinked.Bounded.peek(at:_:)", expected: 2) {
+                Benchmark.consume(held.peek(at: .front) { $0 })
             }
-            Self.record("__ListLinked.Bounded.peekBack(_:)", expected: 13) { Benchmark.consume(held.peekBack { $0 }) }
+            Self.record("__ListLinked.Bounded.peek(at:_:)", expected: 13) { Benchmark.consume(held.peek(at: .back) { $0 }) }
             Self.record("__ListLinked.Bounded.forEach(_:)", expected: 56) { held.forEach { Benchmark.consume($0) } }
-            Self.record("__ListLinked.Bounded.forEachReversed(_:)", expected: 56) {
-                held.forEachReversed { Benchmark.consume($0) }
+            Self.record("__ListLinked.Bounded.forEach(from:_:)", expected: 56) {
+                held.forEach(from: .back) { Benchmark.consume($0) }
             }
             Self.record("__ListLinked.Bounded.makeIterator()", expected: 61) {
                 Benchmark.consume(held.makeIterator())
             }
             Self.record("__ListLinked.Bounded.append(_:)", expected: 91) {
-                try? list.append(4)
-                Benchmark.consume(list.popLast())
+                do throws(Bounded.Error) { try list.append(4) } catch {}
+                Benchmark.consume(list.pop(from: .back))
             }
             Self.record("__ListLinked.Bounded.prepend(_:)", expected: 69) {
-                try? list.prepend(0)
-                Benchmark.consume(list.popFirst())
+                do throws(Bounded.Error) { try list.prepend(0) } catch {}
+                Benchmark.consume(list.pop(from: .front))
             }
-            Self.record("__ListLinked.Bounded.popFirst()", expected: 36) {
-                Benchmark.consume(list.popFirst())
-                try? list.prepend(1)
+            Self.record("__ListLinked.Bounded.pop(from:)", expected: 36) {
+                Benchmark.consume(list.pop(from: .front))
+                do throws(Bounded.Error) { try list.prepend(1) } catch {}
             }
-            Self.record("__ListLinked.Bounded.popLast()", expected: 91) {
-                Benchmark.consume(list.popLast())
-                try? list.append(3)
+            Self.record("__ListLinked.Bounded.pop(from:)", expected: 91) {
+                Benchmark.consume(list.pop(from: .back))
+                do throws(Bounded.Error) { try list.append(3) } catch {}
             }
             Self.record("__ListLinked.Bounded.removeAll()", expected: 65) {
                 list.removeAll()
-                try? list.append(1)
+                do throws(Bounded.Error) { try list.append(1) } catch {}
             }
         }
     }
