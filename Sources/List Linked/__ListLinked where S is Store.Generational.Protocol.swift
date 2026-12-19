@@ -46,7 +46,7 @@
     {
 
         @inlinable
-        public func makeIterator() -> [Element].Iterator { _buffer.makeIterator() }
+        public func makeIterator() -> [Element].Iterator { _buffer.iterator() }
     }
 
     extension __ListLinked: Swift::Sequence
@@ -90,29 +90,13 @@
         @inlinable
         public mutating func prepend(_ element: consuming Element)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            if _buffer.isFull { _buffer.reserve(minimum: .init(UInt(_buffer.count + 1))) }
-            do throws(Buffer<S>.Linked<N>.Error) {
-                try _buffer.insert(element, at: .front)
-            } catch {
-                // swift-linter:disable:next fatal error outside tests
-                // REASON: Unreachable: the buffer was grown to hold one more element just above, and Buffer.Linked
-                // on buffer's main has no insert that grows. The trap stays until it has one.
-                fatalError("List.Linked.prepend: insertion failed after capacity ensured: \(error)")
-            }
+            _buffer.push(element, to: .front)
         }
 
         @inlinable
         public mutating func append(_ element: consuming Element)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            if _buffer.isFull { _buffer.reserve(minimum: .init(UInt(_buffer.count + 1))) }
-            do throws(Buffer<S>.Linked<N>.Error) {
-                try _buffer.insert(element, at: .back)
-            } catch {
-                // swift-linter:disable:next fatal error outside tests
-                // REASON: Unreachable: the buffer was grown to hold one more element just above, and Buffer.Linked
-                // on buffer's main has no insert that grows. The trap stays until it has one.
-                fatalError("List.Linked.append: insertion failed after capacity ensured: \(error)")
-            }
+            _buffer.push(element, to: .back)
         }
 
         @inlinable
@@ -135,15 +119,7 @@
         where
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared
         {
-            if _buffer.isFull { _buffer.reserve(minimum: .init(UInt(_buffer.count + 1))) }
-            do throws(Buffer<S>.Linked<N>.Error) {
-                try _buffer.insert(element, at: .front)
-            } catch {
-                // swift-linter:disable:next fatal error outside tests
-                // REASON: Unreachable: the buffer was grown to hold one more element just above, and Buffer.Linked
-                // on buffer's main has no insert that grows. The trap stays until it has one.
-                fatalError("List.Linked.prepend: insertion failed after capacity ensured: \(error)")
-            }
+            _buffer.push(element, to: .front)
         }
 
         @inlinable
@@ -151,15 +127,7 @@
         where
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared
         {
-            if _buffer.isFull { _buffer.reserve(minimum: .init(UInt(_buffer.count + 1))) }
-            do throws(Buffer<S>.Linked<N>.Error) {
-                try _buffer.insert(element, at: .back)
-            } catch {
-                // swift-linter:disable:next fatal error outside tests
-                // REASON: Unreachable: the buffer was grown to hold one more element just above, and Buffer.Linked
-                // on buffer's main has no insert that grows. The trap stays until it has one.
-                fatalError("List.Linked.append: insertion failed after capacity ensured: \(error)")
-            }
+            _buffer.push(element, to: .back)
         }
 
         @inlinable

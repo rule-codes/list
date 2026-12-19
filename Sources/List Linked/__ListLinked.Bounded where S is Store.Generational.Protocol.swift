@@ -46,7 +46,7 @@
     {
 
         @inlinable
-        public func makeIterator() -> [Element].Iterator { _buffer.makeIterator() }
+        public func makeIterator() -> [Element].Iterator { _buffer.iterator() }
     }
 
     extension __ListLinked.Bounded: Swift::Sequence
