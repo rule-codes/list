@@ -46,9 +46,6 @@
     {
 
         @inlinable
-        // swift-linter:disable:next compound identifier
-        // REASON: The name Swift.Sequence requires; the Sequence conformance below takes this as its witness, and it is
-        // declared here, where S may be ~Copyable, so a noncopyable list can make an iterator too.
         public func makeIterator() -> [Element].Iterator { _buffer.makeIterator() }
     }
 
