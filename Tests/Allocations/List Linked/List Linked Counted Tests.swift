@@ -31,7 +31,7 @@
             let other = Self.doubly()
             var list = Self.doubly()
             Self.record("__ListLinked.init()", expected: 13) { Benchmark.consume(Doubly()) }
-            Self.record("__ListLinked.init(reservingCapacity:)", expected: 13) {
+            Self.record("__ListLinked.init(reservingCapacity: Index::Index<Element>.Count)", expected: 13) {
                 Benchmark.consume(Doubly(reservingCapacity: Index<Int>.Count(UInt(4))))
             }
             Self.record("__ListLinked.==(_:_:)", expected: 122) { Benchmark.consume(held == other) }
@@ -52,11 +52,11 @@
                 held.forEach(from: .back) { Benchmark.consume($0) }
             }
             Self.record("__ListLinked.makeIterator()", expected: 61) { Benchmark.consume(held.makeIterator()) }
-            Self.record("__ListLinked.append(_:)", expected: 91) {
+            Self.record("__ListLinked.append(_: Element)", expected: 91) {
                 list.append(4)
                 Benchmark.consume(list.pop(from: .back))
             }
-            Self.record("__ListLinked.prepend(_:)", expected: 69) {
+            Self.record("__ListLinked.prepend(_: Element)", expected: 69) {
                 list.prepend(0)
                 Benchmark.consume(list.pop(from: .front))
             }
@@ -68,7 +68,7 @@
                 Benchmark.consume(list.pop(from: .back))
                 list.append(3)
             }
-            Self.record("__ListLinked.reserve(minimum:)", expected: 0) {
+            Self.record("__ListLinked.reserve(minimum: Index::Index<Element>.Count)", expected: 0) {
                 list.reserve(minimum: Index<Int>.Count(UInt(4)))
             }
             Self.record("__ListLinked.drain(while:into:)", expected: 142) {
@@ -88,7 +88,7 @@
             let held = try Self.bounded()
             let other = try Self.bounded()
             var list = try Self.bounded()
-            Self.record("__ListLinked.Bounded.init(capacity:)", expected: 13) {
+            Self.record("__ListLinked.Bounded.init(capacity: Index::Index<Element>.Count)", expected: 13) {
                 do throws(Bounded.Error) {
                     Benchmark.consume(try Bounded(capacity: Index<Int>.Count(UInt(4))))
                 } catch {}
