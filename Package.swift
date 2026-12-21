@@ -24,20 +24,6 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linked"]),
-        .package(
-            url: "https://github.com/rule-codes/property",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/iterator",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/sequence",
-            branch: "main"
-        ),
-        .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
-        .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor"]),
     ],
     targets: [
         .target(
@@ -51,8 +37,7 @@ let package = Package(
         .testTarget(
             name: "List Tests",
             dependencies: [
-                .target(name: "List"),
-                .product(name: "Index", package: "index"),
+                .target(name: "List")
             ],
             path: "Tests/List Tests"
         ),
@@ -62,11 +47,6 @@ let package = Package(
                 .target(name: "List"),
                 .product(name: "Index", package: "index", condition: .when(traits: ["BufferLinked"])),
                 .product(name: "Buffer Linked", package: "buffer", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Sequence", package: "sequence", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Property", package: "property", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Storage", package: "storage", condition: .when(traits: ["BufferLinked"])),
-                .product(name: "Memory", package: "memory", condition: .when(traits: ["BufferLinked"])),
             ],
             path: "Sources/List Linked"
         ),
@@ -76,7 +56,6 @@ let package = Package(
                 .target(name: "List Linked"),
                 .product(name: "Buffer Test Support", package: "buffer"),
                 .product(name: "Index Test Support", package: "index"),
-                .product(name: "Iterator", package: "iterator"),
             ],
             path: "Tests/List Linked Tests"
         ),
