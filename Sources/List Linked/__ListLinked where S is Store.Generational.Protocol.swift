@@ -173,7 +173,7 @@
 
         @inlinable
         public func forEach(from position: Buffer.Position, _ body: (borrowing Element) -> Void) {
-            precondition(position == .front || N >= 2, "forEach(from: .back) requires N >= 2 (doubly-linked)")
+            precondition(position == .front || N >= 2)
             _buffer.forEach(from: position, body)
         }
     }

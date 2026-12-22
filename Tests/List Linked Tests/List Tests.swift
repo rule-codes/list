@@ -84,6 +84,41 @@
             }
 
             @Test
+            func `a reserved capacity holds, and reserving more keeps the elements`() {
+                var list = List<Int>.Value.Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
+                #expect(list.capacity >= Index<Int>.Count(UInt(8)))
+                for value in [1, 2, 3] { list.append(value) }
+                list.reserve(minimum: Index<Int>.Count(UInt(100)))
+                #expect(list.capacity >= Index<Int>.Count(UInt(100)))
+                #expect(Array(list) == [1, 2, 3])
+            }
+
+            @Test
+            func `a drain takes elements from the front until one fails`() {
+                var list = List<Int>.Value.Doubly()
+                for value in [1, 2, 9, 3] { list.append(value) }
+                var drained: [Int] = []
+                list.drain(while: { $0 < 5 }, into: { drained.append($0) })
+                #expect(drained == [1, 2])
+                #expect(Array(list) == [9, 3])
+                list.drain(while: { _ in true }, into: { drained.append($0) })
+                #expect(drained == [1, 2, 9, 3])
+                #expect(list.isEmpty)
+            }
+
+            @Test
+            func `an emptied list takes new elements and leaves its copy alone`() {
+                var list = List<Int>.Value.Doubly()
+                for value in [1, 2] { list.append(value) }
+                let copy = list
+                list.removeAll()
+                #expect(list.isEmpty)
+                list.append(3)
+                #expect(Array(list) == [3])
+                #expect(Array(copy) == [1, 2])
+            }
+
+            @Test
             func `peek does not remove`() {
                 var list = List<Int>.Value.Doubly()
                 for value in [1, 2, 3] { list.append(value) }
@@ -135,6 +170,26 @@
                 #expect(taken.id == 7)
                 _ = consume taken
             }
+
+            @Test
+            func `a reserved move-only list grows and keeps its elements`() {
+                var list = List<Token>.Doubly(reservingCapacity: Index<Token>.Count(UInt(1)))
+                list.append(Token(1))
+                list.reserve(minimum: Index<Token>.Count(UInt(50)))
+                #expect(list.capacity >= Index<Token>.Count(UInt(50)))
+                list.append(Token(2))
+                var ids: [Int] = []
+                list.forEach { (token: borrowing Token) in ids.append(token.id) }
+                #expect(ids == [1, 2])
+            }
+
+            @Test
+            func `a bounded move-only list refuses the element past its capacity`() throws {
+                var list = try List<Token>.Doubly.Bounded(capacity: Index<Token>.Count(UInt(1)))
+                try list.append(Token(1))
+                #expect(throws: __ListLinkedError.overflow) { try list.prepend(Token(2)) }
+                #expect(list.peek(at: .front) { (token: borrowing Token) in token.id } == 1)
+            }
         }
     }
 
@@ -161,6 +216,54 @@
                 try list.append(9)
                 #expect(list.pop(from: .front) == 2)
                 #expect(list.pop(from: .front) == 9)
+            }
+
+            private static func filled(_ values: [Int], capacity: UInt = 4) throws -> List<Int>.Value.Doubly.Bounded {
+                var list = try List<Int>.Value.Doubly.Bounded(capacity: Index<Int>.Count(capacity))
+                for value in values { try list.append(value) }
+                return list
+            }
+
+            @Test
+            func `a bounded list of no capacity is refused`() {
+                #expect(throws: __ListLinkedError.invalidCapacity) { try Self.filled([], capacity: 0) }
+            }
+
+            @Test
+            func `a bounded list gives its elements from either end`() throws {
+                var list = try Self.filled([2, 3])
+                try list.prepend(1)
+                #expect(Array(list) == [1, 2, 3])
+                #expect(list.first == 1)
+                #expect(list.last == 3)
+                #expect(list.peek(at: .back) { copy $0 } == 3)
+                var forward: [Int] = []
+                list.forEach { (element: borrowing Int) in forward.append(copy element) }
+                #expect(forward == [1, 2, 3])
+                var backward: [Int] = []
+                list.forEach(from: .back) { (element: borrowing Int) in backward.append(copy element) }
+                #expect(backward == [3, 2, 1])
+            }
+
+            @Test
+            func `an emptied bounded list has its whole capacity again`() throws {
+                var list = try Self.filled([1, 2], capacity: 2)
+                #expect(list.isFull)
+                list.removeAll()
+                #expect(list.isEmpty)
+                try list.append(3)
+                try list.append(4)
+                #expect(Array(list) == [3, 4])
+            }
+
+            @Test
+            func `bounded lists are equal and hash alike by their elements, not their capacity`() throws {
+                let small = try Self.filled([1, 2], capacity: 2)
+                let large = try Self.filled([1, 2], capacity: 9)
+                #expect(small == large)
+                #expect(small.hashValue == large.hashValue)
+                #expect(small != (try Self.filled([2, 1])))
+                #expect(small != (try Self.filled([1])))
             }
         }
     }

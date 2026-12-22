@@ -34,7 +34,7 @@
         @inlinable
         public init(reservingCapacity capacity: Index::Index<Element>.Count)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            precondition(capacity > .zero, "capacity must be positive")
+            precondition(capacity > .zero)
             self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: capacity))
         }
     }
@@ -60,7 +60,7 @@
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared,
             Element: Copyable
         {
-            precondition(capacity > .zero, "capacity must be positive")
+            precondition(capacity > .zero)
             self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: capacity))
         }
     }
