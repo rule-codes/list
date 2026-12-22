@@ -54,8 +54,8 @@ let package = Package(
             name: "List Linked Tests",
             dependencies: [
                 .target(name: "List Linked"),
-                .product(name: "Buffer Test Support", package: "buffer"),
-                .product(name: "Index Test Support", package: "index"),
+                .product(name: "Buffer Test Support", package: "buffer", condition: .when(traits: ["BufferLinked"])),
+                .product(name: "Index Test Support", package: "index", condition: .when(traits: ["BufferLinked"])),
             ],
             path: "Tests/List Linked Tests"
         ),
