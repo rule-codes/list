@@ -30,7 +30,16 @@
             let held = Self.doubly()
             let other = Self.doubly()
             var list = Self.doubly()
-            Self.record("__ListLinked.init()", expected: 13) { Benchmark.consume(Doubly()) }
+            // CEILING: An empty shared list holds its reserved node pool and the box that shares it: four allocations.
+            Self.record(
+                "__ListLinked.init() where Element: Copyable, S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared",
+                expected: 4
+            ) { Benchmark.consume(Doubly()) }
+            // CEILING: An empty list holds its reserved node pool: three allocations.
+            Self.record(
+                "__ListLinked.init() where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>",
+                expected: 3
+            ) { Benchmark.consume(List<Int>.Doubly()) }
             Self.record("__ListLinked.init(reservingCapacity: Index::Index<Element>.Count)", expected: 13) {
                 Benchmark.consume(Doubly(reservingCapacity: Index<Int>.Count(UInt(4))))
             }
