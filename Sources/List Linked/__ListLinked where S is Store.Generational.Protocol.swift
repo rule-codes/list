@@ -67,7 +67,7 @@
 
         @inlinable
         public var count: Index::Index<Element>.Count {
-            Index::Index<Element>.Count(UInt(_buffer.count))
+            Index::Index<Element>.Count(_buffer.count.magnitude)
         }
 
         @inlinable
@@ -75,7 +75,7 @@
 
         @inlinable
         public var capacity: Index::Index<Element>.Count {
-            Index::Index<Element>.Count(UInt(_buffer.capacity))
+            Index::Index<Element>.Count(_buffer.capacity.magnitude)
         }
     }
 
@@ -172,8 +172,8 @@
         public func forEach(_ body: (borrowing Element) -> Void) { _buffer.forEach(body) }
 
         @inlinable
-        public func forEach(from position: Buffer.Position, _ body: (borrowing Element) -> Void) {
-            precondition(position == .front || N >= 2)
+        public func forEach(from position: Buffer.Position, _ body: (borrowing Element) -> Void)
+        where N == 2 {
             _buffer.forEach(from: position, body)
         }
     }
@@ -197,8 +197,7 @@
             while predicate: (borrowing Element) -> Bool,
             into body: (consuming Element) -> Void
         ) {
-            while let element = first, predicate(element) {
-                guard let next = pop(from: .front) else { break }
+            while let element = first, predicate(element), let next = pop(from: .front) {
                 body(next)
             }
         }

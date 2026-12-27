@@ -40,7 +40,10 @@
                 "__ListLinked.init() where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>",
                 expected: 3
             ) { Benchmark.consume(List<Int>.Doubly()) }
-            Self.record("__ListLinked.init(reservingCapacity: Index::Index<Element>.Count)", expected: 13) {
+            Self.record(
+                "__ListLinked.init(reservingCapacity: Index::Index<Element>.Count) where Element: Copyable, S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared",
+                expected: 13
+            ) {
                 Benchmark.consume(Doubly(reservingCapacity: Index<Int>.Count(UInt(4))))
             }
             Self.record("__ListLinked.==(_:_:)", expected: 122) { Benchmark.consume(held == other) }
@@ -77,7 +80,10 @@
                 Benchmark.consume(list.pop(from: .back))
                 list.append(3)
             }
-            Self.record("__ListLinked.reserve(minimum: Index::Index<Element>.Count)", expected: 0) {
+            Self.record(
+                "__ListLinked.reserve(minimum: Index::Index<Element>.Count) where Element: Copyable, S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared, S.Element == Buffer<Element>.Node<N>, S: Store.Generational.`Protocol`",
+                expected: 0
+            ) {
                 list.reserve(minimum: Index<Int>.Count(UInt(4)))
             }
             Self.record("__ListLinked.drain(while:into:)", expected: 142) {
@@ -93,11 +99,50 @@
         }
 
         @Test
+        func `List Linked move-only column calls`() {
+            var list = List<Int>.Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
+            list.append(1)
+            Self.record(
+                "__ListLinked.init(reservingCapacity: Index::Index<Element>.Count) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>",
+                expected: 3
+            ) { Benchmark.consume(List<Int>.Doubly(reservingCapacity: Index<Int>.Count(UInt(4)))) }
+            Self.record(
+                "__ListLinked.append(_: Element) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>, S.Element == Buffer<Element>.Node<N>, S: Store.Generational.`Protocol`",
+                expected: 0
+            ) {
+                list.append(2)
+                Benchmark.consume(list.pop(from: .back))
+            }
+            Self.record(
+                "__ListLinked.prepend(_: Element) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>, S.Element == Buffer<Element>.Node<N>, S: Store.Generational.`Protocol`",
+                expected: 0
+            ) {
+                list.prepend(0)
+                Benchmark.consume(list.pop(from: .front))
+            }
+            Self.record(
+                "__ListLinked.reserve(minimum: Index::Index<Element>.Count) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>, S.Element == Buffer<Element>.Node<N>, S: Store.Generational.`Protocol`",
+                expected: 0
+            ) { list.reserve(minimum: Index<Int>.Count(UInt(4))) }
+            Self.record(
+                "__ListLinked.Bounded.init(capacity: Index::Index<Element>.Count) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>",
+                expected: 3
+            ) {
+                do throws(List<Int>.Doubly.Bounded.Error) {
+                    Benchmark.consume(try List<Int>.Doubly.Bounded(capacity: Index<Int>.Count(UInt(4))))
+                } catch {}
+            }
+        }
+
+        @Test
         func `List Linked bounded calls`() throws {
             let held = try Self.bounded()
             let other = try Self.bounded()
             var list = try Self.bounded()
-            Self.record("__ListLinked.Bounded.init(capacity: Index::Index<Element>.Count)", expected: 13) {
+            Self.record(
+                "__ListLinked.Bounded.init(capacity: Index::Index<Element>.Count) where Element: Copyable, S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared",
+                expected: 13
+            ) {
                 do throws(Bounded.Error) {
                     Benchmark.consume(try Bounded(capacity: Index<Int>.Count(UInt(4))))
                 } catch {}

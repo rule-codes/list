@@ -94,6 +94,26 @@
             }
 
             @Test
+            func `a list that reserves nothing starts empty and takes elements`() {
+                var list = List<Int>.Value.Singly(reservingCapacity: .zero)
+                #expect(list.isEmpty)
+                for value in [1, 2, 3] { list.append(value) }
+                #expect(Array(list) == [1, 2, 3])
+            }
+
+            @Test
+            func `a walk goes from the end it is given to the other`() {
+                var list = List<Int>.Value.Doubly()
+                for value in [1, 2, 3] { list.append(value) }
+                var forward: [Int] = []
+                list.forEach(from: .front) { (element: borrowing Int) in forward.append(copy element) }
+                #expect(forward == [1, 2, 3])
+                var backward: [Int] = []
+                list.forEach(from: .back) { (element: borrowing Int) in backward.append(copy element) }
+                #expect(backward == [3, 2, 1])
+            }
+
+            @Test
             func `a drain takes elements from the front until one fails`() {
                 var list = List<Int>.Value.Doubly()
                 for value in [1, 2, 9, 3] { list.append(value) }
@@ -184,6 +204,25 @@
             }
 
             @Test
+            func `a move-only list that reserves nothing starts empty and takes elements`() {
+                var list = List<Token>.Doubly(reservingCapacity: .zero)
+                let empty = list.isEmpty
+                #expect(empty)
+                list.append(Token(1))
+                list.prepend(Token(0))
+                var ids: [Int] = []
+                list.forEach { (token: borrowing Token) in ids.append(token.id) }
+                #expect(ids == [0, 1])
+            }
+
+            @Test
+            func `a bounded move-only list of no capacity is refused`() {
+                #expect(throws: __ListLinkedError.invalidCapacity) {
+                    _ = try List<Token>.Doubly.Bounded(capacity: .zero)
+                }
+            }
+
+            @Test
             func `a bounded move-only list refuses the element past its capacity`() throws {
                 var list = try List<Token>.Doubly.Bounded(capacity: Index<Token>.Count(UInt(1)))
                 try list.append(Token(1))
@@ -240,6 +279,9 @@
                 var forward: [Int] = []
                 list.forEach { (element: borrowing Int) in forward.append(copy element) }
                 #expect(forward == [1, 2, 3])
+                var fromFront: [Int] = []
+                list.forEach(from: .front) { (element: borrowing Int) in fromFront.append(copy element) }
+                #expect(fromFront == [1, 2, 3])
                 var backward: [Int] = []
                 list.forEach(from: .back) { (element: borrowing Int) in backward.append(copy element) }
                 #expect(backward == [3, 2, 1])

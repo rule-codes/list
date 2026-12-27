@@ -67,7 +67,7 @@
 
         @inlinable
         public var count: Index::Index<Element>.Count {
-            Index::Index<Element>.Count(UInt(_buffer.count))
+            Index::Index<Element>.Count(_buffer.count.magnitude)
         }
 
         @inlinable
@@ -87,7 +87,6 @@
 
         @inlinable
         public mutating func prepend(_ element: consuming Element) throws(__ListLinked.Bounded.Error) {
-            guard !isFull else { throw .overflow }
             do throws(Buffer<S>.Linked<N>.Error) {
                 try _buffer.insert(element, at: .front)
             } catch {
@@ -97,7 +96,6 @@
 
         @inlinable
         public mutating func append(_ element: consuming Element) throws(__ListLinked.Bounded.Error) {
-            guard !isFull else { throw .overflow }
             do throws(Buffer<S>.Linked<N>.Error) {
                 try _buffer.insert(element, at: .back)
             } catch {
@@ -130,8 +128,8 @@
         public func forEach(_ body: (borrowing Element) -> Void) { _buffer.forEach(body) }
 
         @inlinable
-        public func forEach(from position: Buffer.Position, _ body: (borrowing Element) -> Void) {
-            precondition(position == .front || N >= 2)
+        public func forEach(from position: Buffer.Position, _ body: (borrowing Element) -> Void)
+        where N == 2 {
             _buffer.forEach(from: position, body)
         }
     }
