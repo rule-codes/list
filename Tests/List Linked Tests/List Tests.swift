@@ -39,6 +39,21 @@
             }
 
             @Test
+            func `a list whose nodes have no links holds one element and hands the next back`() {
+                typealias Pool = Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Int>.Node<0>>
+                var list = List<Int>.Linked<Pool, 0>()
+                #expect(list.append(1) == nil)
+                #expect(list.append(2) == 2)
+                #expect(list.prepend(3) == 3)
+                #expect(list.first == 1)
+                var shared = List<Int>.Linked<Buffer<Pool>.Shared, 0>()
+                #expect(shared.append(1) == nil)
+                #expect(shared.append(2) == 2)
+                #expect(shared.prepend(3) == 3)
+                #expect(shared.count == 1)
+            }
+
+            @Test
             func `grows past the initial capacity`() {
                 var list = List<Int>.Value.Singly()
                 for value in 0..<100 { list.append(value) }

@@ -88,13 +88,15 @@
     {
 
         @inlinable
-        public mutating func prepend(_ element: consuming Element)
+        @discardableResult
+        public mutating func prepend(_ element: consuming Element) -> Element?
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
             _buffer.push(element, to: .front)
         }
 
         @inlinable
-        public mutating func append(_ element: consuming Element)
+        @discardableResult
+        public mutating func append(_ element: consuming Element) -> Element?
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
             _buffer.push(element, to: .back)
         }
@@ -115,7 +117,8 @@
     {
 
         @inlinable
-        public mutating func prepend(_ element: Element)
+        @discardableResult
+        public mutating func prepend(_ element: Element) -> Element?
         where
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared
         {
@@ -123,7 +126,8 @@
         }
 
         @inlinable
-        public mutating func append(_ element: Element)
+        @discardableResult
+        public mutating func append(_ element: Element) -> Element?
         where
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared
         {
