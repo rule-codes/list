@@ -19,6 +19,7 @@ let package = Package(
         .trait(name: "BufferLinked", description: "List Linked: linked lists, over Buffer Linked")
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/index",
             branch: "main"
@@ -56,6 +57,7 @@ let package = Package(
                 .target(name: "List Linked"),
                 .product(name: "Buffer Test Support", package: "buffer", condition: .when(traits: ["BufferLinked"])),
                 .product(name: "Index Test Support", package: "index", condition: .when(traits: ["BufferLinked"])),
+                .product(name: "Random", package: "random", condition: .when(traits: ["BufferLinked"])),
             ],
             path: "Tests/List Linked Tests"
         ),

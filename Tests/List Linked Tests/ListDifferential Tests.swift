@@ -1,24 +1,10 @@
 #if BufferLinked
     import Buffer_Test_Support
     import Index_Test_Support
+    import Random
     import Testing
 
     @testable import List_Linked
-
-    private struct SplitMix64 {
-        var state: UInt64
-        init(seed: UInt64) { self.state = seed }
-    }
-
-    extension SplitMix64 {
-        mutating func next() -> UInt64 {
-            state &+= 0x9E37_79B9_7F4A_7C15
-            var z = state
-            z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
-            z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
-            return z ^ (z >> 31)
-        }
-    }
 
     enum `ListDifferential Tests` {}
 
@@ -31,7 +17,7 @@
 
             @Test
             func `600 mixed ops match a plain-array oracle (move-only doubly column)`() {
-                var rng = SplitMix64(seed: 0x5EED_1157_ADC0_FFEE)
+                var rng = Random.Splitmix64(seed: 0x5EED_1157_ADC0_FFEE)
                 var list = List<Int>.Doubly()
                 var oracle: [Int] = []
 
