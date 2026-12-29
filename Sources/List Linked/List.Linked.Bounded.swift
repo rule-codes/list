@@ -34,7 +34,13 @@
         public init(capacity: Index::Index<Element>.Count) throws(__ListLinked.Bounded.Error)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
             guard capacity > .zero else { throw .invalidCapacity }
-            self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: capacity), capacity: capacity)
+            let buffer: Buffer<S>.Linked<N>
+            do throws(Buffer<S>.Linked<N>.Error) {
+                buffer = try .init(minimumCapacity: capacity)
+            } catch {
+                throw .overflow
+            }
+            self.init(_buffer: buffer, capacity: capacity)
         }
 
         @inlinable
@@ -44,7 +50,13 @@
             Element: Copyable
         {
             guard capacity > .zero else { throw .invalidCapacity }
-            self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: capacity), capacity: capacity)
+            let buffer: Buffer<S>.Linked<N>
+            do throws(Buffer<S>.Linked<N>.Error) {
+                buffer = try .init(minimumCapacity: capacity)
+            } catch {
+                throw .overflow
+            }
+            self.init(_buffer: buffer, capacity: capacity)
         }
     }
 #endif

@@ -99,21 +99,42 @@
             }
 
             @Test
-            func `a reserved capacity holds, and reserving more keeps the elements`() {
-                var list = List<Int>.Value.Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
+            func `a reserved capacity holds, and reserving more keeps the elements`() throws {
+                var list = try List<Int>.Value.Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
                 #expect(list.capacity >= Index<Int>.Count(UInt(8)))
                 for value in [1, 2, 3] { list.append(value) }
-                list.reserve(minimum: Index<Int>.Count(UInt(100)))
+                try list.reserve(minimum: Index<Int>.Count(UInt(100)))
                 #expect(list.capacity >= Index<Int>.Count(UInt(100)))
                 #expect(Array(list) == [1, 2, 3])
             }
 
             @Test
-            func `a list that reserves nothing starts empty and takes elements`() {
-                var list = List<Int>.Value.Singly(reservingCapacity: .zero)
+            func `a list that reserves nothing starts empty and takes elements`() throws {
+                var list = try List<Int>.Value.Singly(reservingCapacity: .zero)
                 #expect(list.isEmpty)
                 for value in [1, 2, 3] { list.append(value) }
                 #expect(Array(list) == [1, 2, 3])
+            }
+
+            @Test
+            func `a capacity past the address space throws and the list keeps its elements`() throws {
+                let most = Index<Int>.Count(UInt(Int.max))
+                #expect(throws: __ListLinkedError.overflow) { _ = try List<Int>.Doubly(reservingCapacity: most).count }
+                #expect(throws: __ListLinkedError.overflow) {
+                    _ = try List<Int>.Value.Doubly(reservingCapacity: most).count
+                }
+                #expect(throws: __ListLinkedError.overflow) { _ = try List<Int>.Doubly.Bounded(capacity: most).count }
+                #expect(throws: __ListLinkedError.overflow) {
+                    _ = try List<Int>.Value.Doubly.Bounded(capacity: most).count
+                }
+                var list = List<Int>.Doubly()
+                var value = List<Int>.Value.Doubly()
+                list.append(1)
+                value.append(1)
+                #expect(throws: __ListLinkedError.overflow) { try list.reserve(minimum: most) }
+                #expect(throws: __ListLinkedError.overflow) { try value.reserve(minimum: most) }
+                #expect(list.count == 1)
+                #expect(value.count == 1)
             }
 
             @Test
@@ -207,10 +228,10 @@
             }
 
             @Test
-            func `a reserved move-only list grows and keeps its elements`() {
-                var list = List<Token>.Doubly(reservingCapacity: Index<Token>.Count(UInt(1)))
+            func `a reserved move-only list grows and keeps its elements`() throws {
+                var list = try List<Token>.Doubly(reservingCapacity: Index<Token>.Count(UInt(1)))
                 list.append(Token(1))
-                list.reserve(minimum: Index<Token>.Count(UInt(50)))
+                try list.reserve(minimum: Index<Token>.Count(UInt(50)))
                 #expect(list.capacity >= Index<Token>.Count(UInt(50)))
                 list.append(Token(2))
                 var ids: [Int] = []
@@ -219,8 +240,8 @@
             }
 
             @Test
-            func `a move-only list that reserves nothing starts empty and takes elements`() {
-                var list = List<Token>.Doubly(reservingCapacity: .zero)
+            func `a move-only list that reserves nothing starts empty and takes elements`() throws {
+                var list = try List<Token>.Doubly(reservingCapacity: .zero)
                 let empty = list.isEmpty
                 #expect(empty)
                 list.append(Token(1))
@@ -231,7 +252,7 @@
             }
 
             @Test
-            func `a bounded move-only list of no capacity is refused`() {
+            func `a bounded move-only list of no capacity is refused`() throws {
                 #expect(throws: __ListLinkedError.invalidCapacity) {
                     _ = try List<Token>.Doubly.Bounded(capacity: .zero)
                 }
@@ -279,7 +300,7 @@
             }
 
             @Test
-            func `a bounded list of no capacity is refused`() {
+            func `a bounded list of no capacity is refused`() throws {
                 #expect(throws: __ListLinkedError.invalidCapacity) { try Self.filled([], capacity: 0) }
             }
 

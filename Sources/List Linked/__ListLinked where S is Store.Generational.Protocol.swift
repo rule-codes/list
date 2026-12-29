@@ -102,9 +102,13 @@
         }
 
         @inlinable
-        public mutating func reserve(minimum: Index::Index<Element>.Count)
+        public mutating func reserve(minimum: Index::Index<Element>.Count) throws(__ListLinked.Error)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            _buffer.reserve(minimum: minimum)
+            do throws(Buffer<S>.Linked<N>.Error) {
+                try _buffer.reserve(minimum: minimum)
+            } catch {
+                throw .overflow
+            }
         }
     }
 
@@ -135,11 +139,15 @@
         }
 
         @inlinable
-        public mutating func reserve(minimum: Index::Index<Element>.Count)
+        public mutating func reserve(minimum: Index::Index<Element>.Count) throws(__ListLinked.Error)
         where
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared
         {
-            _buffer.reserve(minimum: minimum)
+            do throws(Buffer<S>.Linked<N>.Error) {
+                try _buffer.reserve(minimum: minimum)
+            } catch {
+                throw .overflow
+            }
         }
     }
 

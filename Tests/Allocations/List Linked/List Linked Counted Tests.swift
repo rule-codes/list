@@ -9,8 +9,8 @@
         typealias Doubly = List<Int>.Value.Doubly
         typealias Bounded = List<Int>.Value.Doubly.Bounded
 
-        static func doubly() -> Doubly {
-            var list = Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
+        static func doubly() throws -> Doubly {
+            var list = try Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
             list.append(1)
             list.append(2)
             list.append(3)
@@ -26,10 +26,10 @@
         }
 
         @Test
-        func `List Linked unbounded calls`() {
-            let held = Self.doubly()
-            let other = Self.doubly()
-            var list = Self.doubly()
+        func `List Linked unbounded calls`() throws {
+            let held = try Self.doubly()
+            let other = try Self.doubly()
+            var list = try Self.doubly()
             // CEILING: An empty shared list holds its reserved node pool and the box that shares it: four allocations.
             Self.record(
                 "__ListLinked.init() where Element: Copyable, S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared",
@@ -44,7 +44,11 @@
                 "__ListLinked.init(reservingCapacity: Index::Index<Element>.Count) where Element: Copyable, S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared",
                 expected: 13
             ) {
-                Benchmark.consume(Doubly(reservingCapacity: Index<Int>.Count(UInt(4))))
+                do {
+                    Benchmark.consume(try Doubly(reservingCapacity: Index<Int>.Count(UInt(4))))
+                } catch {
+                    Benchmark.consume(0)
+                }
             }
             Self.record("__ListLinked.==(_:_:)", expected: 122) { Benchmark.consume(held == other) }
             Self.record("__ListLinked.hash(into:)", expected: 61) {
@@ -84,7 +88,11 @@
                 "__ListLinked.reserve(minimum: Index::Index<Element>.Count) where Element: Copyable, S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared, S.Element == Buffer<Element>.Node<N>, S: Store.Generational.`Protocol`",
                 expected: 0
             ) {
-                list.reserve(minimum: Index<Int>.Count(UInt(4)))
+                do {
+                    try list.reserve(minimum: Index<Int>.Count(UInt(4)))
+                } catch {
+                    Benchmark.consume(0)
+                }
             }
             Self.record("__ListLinked.drain(while:into:)", expected: 142) {
                 list.append(4)
@@ -99,13 +107,19 @@
         }
 
         @Test
-        func `List Linked move-only column calls`() {
-            var list = List<Int>.Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
+        func `List Linked move-only column calls`() throws {
+            var list = try List<Int>.Doubly(reservingCapacity: Index<Int>.Count(UInt(8)))
             list.append(1)
             Self.record(
                 "__ListLinked.init(reservingCapacity: Index::Index<Element>.Count) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>",
                 expected: 3
-            ) { Benchmark.consume(List<Int>.Doubly(reservingCapacity: Index<Int>.Count(UInt(4)))) }
+            ) {
+                do {
+                    Benchmark.consume(try List<Int>.Doubly(reservingCapacity: Index<Int>.Count(UInt(4))))
+                } catch {
+                    Benchmark.consume(0)
+                }
+            }
             Self.record(
                 "__ListLinked.append(_: Element) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>, S.Element == Buffer<Element>.Node<N>, S: Store.Generational.`Protocol`",
                 expected: 0
@@ -123,7 +137,13 @@
             Self.record(
                 "__ListLinked.reserve(minimum: Index::Index<Element>.Count) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>, S.Element == Buffer<Element>.Node<N>, S: Store.Generational.`Protocol`",
                 expected: 0
-            ) { list.reserve(minimum: Index<Int>.Count(UInt(4))) }
+            ) {
+                do {
+                    try list.reserve(minimum: Index<Int>.Count(UInt(4)))
+                } catch {
+                    Benchmark.consume(0)
+                }
+            }
             Self.record(
                 "__ListLinked.Bounded.init(capacity: Index::Index<Element>.Count) where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>",
                 expected: 3

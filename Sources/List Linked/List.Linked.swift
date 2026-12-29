@@ -24,17 +24,19 @@
         @inlinable
         public init()
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            self.init(
-                _buffer: Buffer<S>.Linked<N>(
-                    minimumCapacity: Index::Index<Element>.Count(UInt(4))
-                )
-            )
+            self.init(_buffer: Buffer<S>.Linked<N>())
         }
 
         @inlinable
-        public init(reservingCapacity capacity: Index::Index<Element>.Count)
+        public init(reservingCapacity capacity: Index::Index<Element>.Count) throws(Self.Error)
         where S == Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>> {
-            self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: Swift::max(capacity, .one)))
+            let buffer: Buffer<S>.Linked<N>
+            do throws(Buffer<S>.Linked<N>.Error) {
+                buffer = try .init(minimumCapacity: capacity)
+            } catch {
+                throw .overflow
+            }
+            self.init(_buffer: buffer)
         }
     }
 
@@ -46,20 +48,22 @@
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared,
             Element: Copyable
         {
-            self.init(
-                _buffer: Buffer<S>.Linked<N>(
-                    minimumCapacity: Index::Index<Element>.Count(UInt(4))
-                )
-            )
+            self.init(_buffer: Buffer<S>.Linked<N>())
         }
 
         @inlinable
-        public init(reservingCapacity capacity: Index::Index<Element>.Count)
+        public init(reservingCapacity capacity: Index::Index<Element>.Count) throws(Self.Error)
         where
             S == Buffer<Storage<Memory.Allocator<Memory.Heap>.Pool>.Generational<Buffer<Element>.Node<N>>>.Shared,
             Element: Copyable
         {
-            self.init(_buffer: Buffer<S>.Linked<N>(minimumCapacity: Swift::max(capacity, .one)))
+            let buffer: Buffer<S>.Linked<N>
+            do throws(Buffer<S>.Linked<N>.Error) {
+                buffer = try .init(minimumCapacity: capacity)
+            } catch {
+                throw .overflow
+            }
+            self.init(_buffer: buffer)
         }
     }
 #endif
